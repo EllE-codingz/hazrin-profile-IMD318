@@ -1,0 +1,196 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Hazrin Profile</title>
+    <link rel="stylesheet" href="stylo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-image: url('25444.jpg'); margin: 0; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            background-color: white;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer; 
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover; 
+            border-radius: 8px;
+        }
+
+        .gallery-item p {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #004d99;
+            text-align: center;
+        }
+
+        .btn-back {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 20px;
+            padding: 8px 20px;
+            border: 2px solid white;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: white;
+            color: #004d99;
+            transform: translateY(-3px);
+        }
+
+  
+        .lightbox {
+            display: none; 
+            position: fixed;
+            z-index: 10000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border: 3px solid white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            animation: popIn 0.3s ease-out;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-brand-bar">
+        <div class="brand-content">
+            <img src="penguin.png" alt="Logo" class="brand-logo"> 
+            <span class="brand-name">Riri The Penguin</span>
+        </div>
+    </div>
+
+    <hr>
+
+    <header class="hazrin-section">
+        <h1>Photo Gallery</h1>
+        <p class="tagline">Capturing moments and memories</p>
+        <a href="index.html" class="btn-back">← Back to Home</a>
+    </header>
+
+    <main class="main-content-creative">
+        <section class="creative-section">
+            <div class="gallery-grid">
+                
+                <div class="gallery-item" onclick="openLightbox('last day.jpg')">
+                    <img src="last day.jpg" alt="Last day of Highschool">
+                    <p>Last day of Highschool</p>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('food.jpg')">
+                    <img src="food.jpg" alt="Eating Out">
+                    <p>Eating Out</p>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('sleep.jpeg')">
+                    <img src="sleep.jpeg" alt="Out with Friends">
+                    <p>Out with Friends</p>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('night run.jpg')">
+                    <img src="night run.jpg" alt="Night Run">
+                    <p>Night Run</p>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('sunset.jpeg')">
+                    <img src="sunset.jpeg" alt="Sunset View">
+                    <p>Sunset View</p>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('trip.jpeg')">
+                    <img src="trip.jpeg" alt="Trip with Friends">
+                    <p>Trip with Friends!</p>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('hometown.jpeg')">
+                    <img src="hometown.jpeg" alt="My Hometown">
+                    <p>My Hometown</p>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('cinnamoroll.jpeg')">
+                    <img src="cinnamoroll.jpeg" alt="Cinnamoroll">
+                    <p>Cinnamoroll!</p>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('yum.jpeg')">
+                    <img src="yum.jpeg" alt="Eating Out Again">
+                    <p>Eating Out Again😂</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-btn">&times;</span>
+        <img id="lightbox-img" src="">
+    </div>
+
+    <footer class="creative-footer">
+        <p>&copy; 2025 Wellence - Gallery</p>
+    </footer>
+
+    <script>
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

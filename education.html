@@ -1,0 +1,67 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazrin's Education - Creative Profile</title>
+    <link rel="stylesheet" href="stylo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-image: url('25444.jpg'); margin: 0; }
+        .education-timeline { max-width: 800px; margin: 40px auto; position: relative; padding: 20px 0; }
+        .education-timeline::before { content: ''; position: absolute; width: 4px; background-color: #004d99; top: 0; bottom: 0; left: 50%; margin-left: -2px; }
+        .timeline-item { padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box; }
+        .timeline-item::after { content: ''; position: absolute; width: 20px; height: 20px; right: -10px; background-color: white; border: 4px solid #4a90e2; top: 15px; border-radius: 50%; z-index: 1; }
+        .left { left: 0; text-align: right; }
+        .right { left: 50%; text-align: left; }
+        .right::after { left: -10px; }
+        .content { padding: 20px; background-color: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .year { font-weight: bold; color: #004d99; font-size: 1.2em; display: block; margin-bottom: 5px; }
+        .school-name { font-family: 'Pacifico', cursive; color: #4a90e2; font-size: 1.1em; margin: 5px 0; }
+        .btn-back { display: inline-block; color: white; text-decoration: none; font-weight: 700; margin-top: 20px; padding: 8px 20px; border: 2px solid white; border-radius: 25px; transition: 0.3s; }
+        .btn-back:hover { background-color: white; color: #004d99; transform: translateY(-3px); }
+        @media screen and (max-width: 600px) { .education-timeline::before { left: 31px; } .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; text-align: left; } .timeline-item::after { left: 21px; } .right { left: 0%; } }
+    </style>
+</head>
+<body>
+    <div class="top-brand-bar">
+        <div class="brand-content">
+            <img src="penguin.png" alt="Logo" class="brand-logo"> 
+            <span class="brand-name">Riri The Penguin</span>
+        </div>
+    </div>
+    <hr>
+    <header class="hazrin-section"> 
+        <h1>My Education Journey</h1>
+        <p class="tagline">Success is a journey, not a destination</p>
+        <a href="index.html" class="btn-back">← Back to Home</a>
+    </header>
+    <main class="main-content-creative">
+        <div class="education-timeline">
+            <div class="timeline-item left">
+                <div class="content">
+                    <span class="year">2023 - Present</span>
+                    <h3 class="school-name">UiTM Kampus Samarahan 2</h3>
+                    <p>Diploma in Public Administration (AM110).</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="content">
+                    <span class="year">2018 - 2022</span>
+                    <h3 class="school-name">SM Sains Labuan</h3>
+                    <p>Secondary education focusing on Science Stream.</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="content">
+                    <span class="year">2012 - 2017</span>
+                    <h3 class="school-name">SK Kuala Lawas</h3>
+                    <p>The foundation of my educational journey.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="creative-footer">
+        <p>&copy; 2025 Wellence - Hazrin's Education</p>
+    </footer>
+</body>
+</html>

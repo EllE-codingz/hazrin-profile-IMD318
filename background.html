@@ -1,0 +1,137 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazrin's Roots</title>
+    
+    <link rel="stylesheet" href="stylo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        
+        body { 
+            background-image: url('25444.jpg'); 
+            margin: 0; /* Ensures brand bar touches the edges */
+        }
+
+        .bio-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+            padding: 40px 10px;
+        }
+
+        .media-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 800px;
+            border: 2px solid #004d99;
+        }
+
+        .media-box h2 {
+            margin-top: 10px;
+            color: #004d99;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .media-box img, .media-box video {
+            width: 100%;
+            height: auto; /* Auto height for better responsiveness */
+            border-radius: 12px;
+            display: block;
+            border: 1px solid #ddd;
+        }
+
+        .bio-text {
+            text-align: center;
+            padding: 20px 10px;
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #444;
+        }
+
+       
+        .btn-back {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: 2px solid white;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            background-color: white;
+            color: #004d99;
+            transform: translateY(-3px);
+        }
+
+        .fact-badge {
+            background-color: #004d99;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-brand-bar">
+    <div class="brand-content">
+        <img src="penguin.png" alt="Logo" class="brand-logo"> 
+        <span class="brand-name">Riri The Penguin</span>
+    </div>
+</div>
+    <hr>
+
+    <header class="hazrin-section">
+        <h1>Hazrin's Roots</h1>
+        <p class="tagline">From Brunei with Love</p>
+        <a href="index.html" class="btn-back">← Back to Home</a>
+    </header>
+
+    <main class="main-content-creative">
+        <div class="bio-container">
+            
+            <div class="media-box">
+                <span class="fact-badge">Current Hometown</span>
+                <h2>Where I Call Home</h2>
+                <img src="rainbow kuala lawas.jpeg" alt="Hazrin's Hometown">
+                <div class="bio-text">
+                    <p>Kuala Lawas, oh Kuala Lawas, how beautiful you are. This is where my daily life happens. These streets and landscapes are the silent witnesses to my poetry writing and the melodies I listen to every day. My hometown provides the peace I need to stay creative.</p>
+                </div>
+            </div>
+
+            <div class="media-box">
+                <span class="fact-badge">The Beginning</span>
+                <h2>My Birthplace</h2>
+                <video controls>
+                    <source src="brunei.mp4" type="video/mp4">
+                   
+                </video>
+                <div class="bio-text">
+                    <p>Brunei is more than just a place on a map, it’s where my story began. This video shows the beauty of where I was born, a place rich in culture and heritage that continues to inspire the poet in me.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="creative-footer">
+        
+        <p>&copy; 2025 Wellence - Background</p>
+    </footer>
+
+</body>
+</html>

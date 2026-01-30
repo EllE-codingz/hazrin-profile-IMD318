@@ -1,0 +1,311 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Hazrin's Hobbies</title>
+    <link rel="stylesheet" href="stylo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-image: url('25444.jpg'); margin: 0; }
+        
+        .btn-back { 
+            display: inline-block; 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 700; 
+            margin-top: 20px; 
+            padding: 8px 20px; 
+            border: 2px solid white; 
+            border-radius: 25px; 
+            transition: 0.3s; 
+        }
+        .btn-back:hover { background-color: white; color: #004d99; }
+
+        .hobby-flex-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .hobby-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hobby-image {
+            width: 100%;
+            height: 200px; 
+            object-fit: cover;
+            border-radius: 4px;
+            margin: 15px auto;
+            display: block;
+            border: 6px solid white; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .hobby-image:hover { transform: scale(1.03); }
+
+     
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin: 15px 0;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 6px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: #f9f9f9;
+        }
+
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: zoom-in;
+            /* Fade-in Animation */
+            animation: fadeEffect 0.8s ease-in-out;
+        }
+
+        @keyframes fadeEffect {
+            from { opacity: 0.4; transform: scale(1.05); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+       
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            transition: 0.3s;
+            user-select: none;
+            text-decoration: none;
+            font-size: 14px;
+            z-index: 2;
+        }
+
+        .next { right: 10px; }
+        .prev { left: 10px; }
+
+        .prev:hover, .next:hover {
+            background-color: #004d99;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Dots/Indicators */
+        .dot-container {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 8px;
+            width: 8px;
+            margin: 0 3px;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .active, .dot:hover {
+            background-color: white;
+            width: 18px; /* Stretches the dot into a pill shape */
+            border-radius: 5px;
+        }
+
+        .yt-link {
+            display: inline-block;
+            background-color: #ff0000;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+            font-size: 0.9em;
+        }
+        .yt-link:hover { background-color: #cc0000; }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 5px;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .close-btn { position: absolute; top: 30px; right: 40px; color: white; font-size: 50px; cursor: pointer; }
+
+        @media (max-width: 700px) { .hobby-flex-container { flex-direction: column; align-items: center; } }
+    </style>
+</head>
+<body>
+
+    <div class="top-brand-bar">
+        <div class="brand-content">
+            <img src="penguin.png" alt="Logo" class="brand-logo"> 
+            <span class="brand-name">Riri The Penguin</span>
+        </div>
+    </div>
+    
+    <hr>
+
+    <header class="hazrin-section">
+        <h1>My Hobbies</h1>
+        <p class="tagline">Poetry, Music, and more...</p>
+        <a href="index.html" class="btn-back">← Back to Home</a>
+    </header>
+
+    <main class="main-content-creative">
+        <div class="hobby-flex-container">
+            
+            <div class="hobby-card">
+                <div>
+                    <h2>Writing Poetry</h2>
+                    <p>Writing verses and thoughts.</p>
+                </div>
+                <img src="poem.png" alt="Poem Image" class="hobby-image" onclick="openMe(this.src)">
+            </div>
+
+            <div class="hobby-card">
+                <div>
+                    <h2>Listening to Music</h2>
+                    <p>My emotional support.</p>
+                </div>
+                <img src="illit.png" alt="Music Image" class="hobby-image" onclick="openMe(this.src)">
+                <a href="https://youtu.be/negtrQu5mTA" target="_blank" class="yt-link">Listen 🎥</a>
+            </div>
+
+            <div class="hobby-card">
+                <div>
+                    <h2>Collecting Memories</h2>
+                    <p>Capturing life's best moments.</p>
+                </div>
+                <div class="carousel-container">
+                    <img src="1001 night.jpg" class="carousel-slide" onclick="openMe(this.src)">
+                    <img src="snooker.jpeg" class="carousel-slide" onclick="openMe(this.src)">
+                    <img src="trio.jpeg" class="carousel-slide" onclick="openMe(this.src)">
+                    
+                    <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+                    <a class="next" onclick="changeSlide(1)">&#10095;</a>
+
+                    <div class="dot-container">
+                        <span class="dot" onclick="currentSlide(1)"></span>
+                        <span class="dot" onclick="currentSlide(2)"></span>
+                        <span class="dot" onclick="currentSlide(3)"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hobby-card">
+                <div>
+                    <h2>Gaming with Friends</h2>
+                    <p>Relaxing after a long day.</p>
+                </div>
+                <img src="game.jpeg" alt="Gaming" class="hobby-image" onclick="openMe(this.src)">
+            </div>
+
+        </div>
+    </main>
+
+    <div id="lightbox" class="lightbox" onclick="closeMe()">
+        <span class="close-btn">&times;</span>
+        <img id="lightbox-img" src="">
+    </div>
+
+    <footer class="creative-footer"><p>&copy; 2025 Wellence - Hobbies </p></footer>
+
+    <script>
+       
+        function openMe(src) {
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lightbox-img').src = src;
+        }
+        function closeMe() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+       
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function changeSlide(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let slides = document.getElementsByClassName("carousel-slide");
+            let dots = document.getElementsByClassName("dot");
+            
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            
+            slides[slideIndex-1].style.display = "block";
+            if (dots.length > 0) {
+                dots[slideIndex-1].className += " active";
+            }
+        }
+
+        
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+    </script>
+
+</body>
+</html>
